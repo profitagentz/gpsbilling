@@ -1,0 +1,373 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  padding-bottom: 40px;
+}
+
+.actionsBar {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.backBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  transition: var(--transition);
+  padding: 8px 0;
+}
+
+.backBtn:hover {
+  color: var(--text-primary);
+}
+
+.printBtn {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.2);
+}
+
+.printBtn:hover {
+  background: var(--accent-secondary);
+  transform: translateY(-1px);
+}
+
+.receiptPaper {
+  width: 100%;
+  max-width: 800px;
+  background: white;
+  color: #111827;
+  border-radius: 8px;
+  padding: 48px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.receiptHeader {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.schoolInfo {
+  max-width: 60%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.schoolLogo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.schoolName {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.schoolAddress, .schoolContact {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.receiptTitle {
+  text-align: right;
+}
+
+.receiptTitle h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.receiptMeta p {
+  font-size: 14px;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.receiptMeta span {
+  display: inline-block;
+  width: 80px;
+  text-align: left;
+}
+
+.studentDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.poolNote {
+  margin: -20px 0 24px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5563;
+  font-style: italic;
+}
+
+.detailRow {
+  display: flex;
+  font-size: 15px;
+}
+
+.detailRow span {
+  width: 120px;
+  color: #4b5563;
+}
+
+.detailRow strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.detailRowWide {
+  grid-column: 1 / -1;
+}
+
+.paymentTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+}
+
+.paymentTable th {
+  background: #f3f4f6;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.paymentTable td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #111827;
+}
+
+.amountCol {
+  text-align: right !important;
+}
+
+.summaryRow td {
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.balanceRow td {
+  background: #f9fafb;
+  font-weight: 500;
+  border-top: 2px solid #e5e7eb;
+}
+
+.thisPaymentRow td {
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 16px;
+}
+
+.finalBalanceRow td {
+  background: #f3f4f6;
+  font-weight: 600;
+  font-size: 16px;
+  border-top: 2px solid #d1d5db;
+  border-bottom: 2px solid #d1d5db;
+}
+
+.paymentInfo {
+  margin-bottom: 48px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px dashed #d1d5db;
+}
+
+.paymentInfo p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.paymentInfo p:last-child {
+  margin-bottom: 0;
+}
+
+.receiptFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 48px;
+}
+
+.timestamp {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.signatureBox {
+  text-align: center;
+  width: 200px;
+}
+
+.signatureLine {
+  border-bottom: 1px solid #111827;
+  margin-bottom: 8px;
+  height: 40px;
+}
+
+.signatureBox p {
+  font-size: 14px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 48px;
+  color: var(--text-secondary);
+}
+
+.error {
+  color: var(--accent-danger);
+}
+
+.bottomActions {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.bottomBackBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.bottomBackBtn:hover {
+  background: var(--bg-input);
+}
+
+.bottomPrintBtn {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.2);
+}
+
+.bottomPrintBtn:hover {
+  background: var(--accent-secondary);
+  transform: translateY(-2px);
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  
+  body {
+    background: white !important;
+  }
+
+  .actionsBar, .bottomActions {
+    display: none !important;
+  }
+
+  .receiptPaper {
+    box-shadow: none !important;
+    padding: 20mm !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+  }
+  
+  /* Ensure header, sidebar, etc. from layout are hidden in layout's CSS, but just in case: */
+  :global(nav), :global(header), :global(aside) {
+    display: none !important;
+  }
+  
+  :global(main) {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .receiptPaper {
+    padding: 24px;
+  }
+  
+  .receiptHeader {
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .schoolInfo {
+    max-width: 100%;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .receiptTitle {
+    text-align: center;
+  }
+  
+  .receiptMeta span {
+    text-align: center;
+  }
+  
+  .studentDetails {
+    grid-template-columns: 1fr;
+  }
+  
+  .bottomActions {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .bottomActions button {
+    width: 100%;
+  }
+}

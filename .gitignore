@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local sqlite database (production uses Turso — never commit this)
+/gps-billing.db
+/gps-billing.db-shm
+/gps-billing.db-wal
+
+# Existing uploads stay in the repo so the logo and student photos already
+# referenced in the database keep resolving — Vercel serves /public fine, it
+# just can't write to it. New uploads go to Vercel Blob.
