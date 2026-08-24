@@ -1,0 +1,168 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  transition: opacity 0.15s ease;
+}
+
+.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.summary {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.summary strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.divider {
+  color: var(--text-muted);
+}
+
+.pageSize {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.pageSize select {
+  width: auto;
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+  border-radius: 6px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.arrow:hover:not(:disabled) {
+  border-color: var(--border-focus);
+  background: var(--bg-card-hover);
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.page:hover {
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.pageActive {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pageActive:hover {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.gap {
+  color: var(--text-muted);
+  padding: 0 2px;
+}
+
+/* Numbers collapse into "2 / 13" where there is no room for them. */
+.mobilePages {
+  display: none;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.mobilePagesAlways {
+  display: inline;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .summary {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pages {
+    display: none;
+  }
+
+  .mobilePages {
+    display: inline;
+  }
+
+  .arrow {
+    min-height: 40px;
+    padding: 0 14px;
+  }
+}

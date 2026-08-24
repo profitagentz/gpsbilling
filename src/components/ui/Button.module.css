@@ -1,0 +1,118 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--transition);
+  /* Never smaller than a comfortable thumb target. */
+  min-height: 40px;
+}
+
+.label {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.busy {
+  /* A busy button stays legible — it is working, not unavailable. */
+  opacity: 0.85;
+  cursor: progress;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────── */
+.sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  min-height: 34px;
+}
+
+.md {
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+}
+
+.lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  min-height: 48px;
+}
+
+.block {
+  width: 100%;
+}
+
+/* ── Variants ──────────────────────────────────────────────────── */
+.primary {
+  background-color: var(--accent-primary);
+  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background-color: #5b4cc4;
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.secondary {
+  background-color: var(--bg-input);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+.secondary:hover:not(:disabled) {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-focus);
+}
+
+.danger {
+  background-color: var(--accent-danger);
+  color: #fff;
+}
+.danger:hover:not(:disabled) {
+  background-color: #e65c5c;
+}
+
+.outline {
+  background-color: transparent;
+  border-color: var(--accent-danger);
+  color: var(--accent-danger);
+}
+.outline:hover:not(:disabled) {
+  background-color: var(--accent-danger);
+  color: #fff;
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+.ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 640px) {
+  .btn {
+    /* Fingers, not cursors. */
+    min-height: 44px;
+  }
+  .sm {
+    min-height: 38px;
+  }
+}

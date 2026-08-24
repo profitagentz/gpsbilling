@@ -5,6 +5,7 @@ import { eq, or } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { generateId } from "@/lib/utils";
 import { getFamilyContext } from "@/lib/family";
+import { isUniqueViolation } from "@/lib/db-errors";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function GET(request: Request, ctx: any) {
@@ -94,6 +95,14 @@ export async function PUT(request: Request, ctx: any) {
     return NextResponse.json(updated);
   } catch (error) {
     console.error(error);
+    // Admission numbers are unique; a clash is a data-entry mistake, so report
+    // it as one rather than as a server failure.
+    if (isUniqueViolation(error)) {
+      return NextResponse.json(
+        { error: "A student with this admission number already exists." },
+        { status: 409 }
+      );
+    }
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

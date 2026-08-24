@@ -57,3 +57,24 @@ export function formatDateTime(date: Date | number | string): string {
     minute: "2-digit",
   });
 }
+
+/**
+ * Human label for a stored payment mode ("bank_transfer" -> "Bank Transfer").
+ * Acronyms are spelled the way people write them, not title-cased into "Upi".
+ */
+const PAYMENT_MODE_LABELS: Record<string, string> = {
+  upi: "UPI",
+  cash: "Cash",
+  card: "Card",
+  cheque: "Cheque",
+  online: "Online",
+  bank_transfer: "Bank Transfer",
+};
+
+export function formatPaymentMode(mode: string | null | undefined): string {
+  if (!mode) return "-";
+  return (
+    PAYMENT_MODE_LABELS[mode.toLowerCase()] ??
+    mode.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}

@@ -1,0 +1,360 @@
+/* The sheet is always a white A4 page, whatever the app's theme is doing
+   around it. Every colour here is literal rather than a token, so the same
+   markup renders identically on screen, in the print document and in print. */
+.paper {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 8px;
+  padding: 40px 44px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.schoolInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.schoolText {
+  min-width: 0;
+}
+
+.schoolName {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111827;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.schoolLine {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4b5563;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.title h2 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #111827;
+  margin: 0 0 10px;
+}
+
+.titleMeta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.titleMeta > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.titleMeta dt {
+  color: #4b5563;
+}
+
+.titleMeta dd {
+  margin: 0;
+  font-weight: 600;
+  color: #111827;
+  overflow-wrap: anywhere;
+}
+
+/* ── Student block ─────────────────────────────────────────────── */
+.studentDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 20px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.detailRow {
+  display: flex;
+  gap: 8px;
+  font-size: 13.5px;
+  min-width: 0;
+}
+
+.detailRow > span {
+  color: #4b5563;
+  flex-shrink: 0;
+  min-width: 108px;
+}
+
+.detailRow > strong {
+  color: #111827;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.detailWide {
+  grid-column: 1 / -1;
+}
+
+.poolNote {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #4b5563;
+  font-style: italic;
+  margin: 0 0 20px;
+}
+
+/* ── Amounts ───────────────────────────────────────────────────── */
+.amounts {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 26px;
+  font-size: 13.5px;
+}
+
+.amounts th {
+  background: #f3f4f6;
+  padding: 11px 14px;
+  text-align: left;
+  /* The app's global table styles small-cap every th; the receipt sets its own
+     so the printed sheet and the PDF read the same. */
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.amounts td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #111827;
+}
+
+/* Beats `.amounts th`, which is also one class plus an element. */
+.amounts th.amountCol,
+.amounts td.amountCol {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.subtotal td {
+  background: #f9fafb;
+  font-weight: 600;
+  border-top: 2px solid #e5e7eb;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.payment td {
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+  font-size: 14.5px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.final td {
+  background: #f3f4f6;
+  font-weight: 700;
+  font-size: 14.5px;
+  border-top: 2px solid #d1d5db;
+  border-bottom: 2px solid #d1d5db;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* ── Payment info + footer ─────────────────────────────────────── */
+.paymentInfo {
+  padding: 14px 16px;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  margin-bottom: 34px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.paymentInfo p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #374151;
+  overflow-wrap: anywhere;
+}
+
+.paymentInfo p:last-child {
+  margin-bottom: 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.timestamp {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.signature {
+  text-align: center;
+  width: 190px;
+  flex-shrink: 0;
+}
+
+.signatureLine {
+  border-bottom: 1px solid #111827;
+  height: 34px;
+  margin-bottom: 6px;
+}
+
+.signature p {
+  font-size: 12.5px;
+  color: #4b5563;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ── Small screens ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .paper {
+    padding: 20px;
+    border-radius: 0;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .schoolInfo {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    text-align: center;
+  }
+
+  .titleMeta > div {
+    justify-content: center;
+  }
+
+  .studentDetails {
+    grid-template-columns: 1fr;
+  }
+
+  .detailRow {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .detailRow > span {
+    min-width: 0;
+    font-size: 11.5px;
+  }
+
+  .amounts th,
+  .amounts td {
+    padding: 10px 8px;
+    font-size: 12.5px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+  }
+
+  .signature {
+    width: 100%;
+  }
+}
+
+/* ── Print ─────────────────────────────────────────────────────────
+   The page margin comes from @page, so the sheet itself carries almost
+   no padding — that is what used to push the header off the top of the
+   first page. Nothing here may set a height or an overflow. */
+@media print {
+  .paper {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #ffffff;
+    color: #000000;
+    /* A receipt must never be split across two sheets. */
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .header {
+    /* Keeps the school name and receipt number on the same page as the table. */
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .amounts {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .paper,
+  .header,
+  .studentDetails,
+  .amounts,
+  .paymentInfo,
+  .footer {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

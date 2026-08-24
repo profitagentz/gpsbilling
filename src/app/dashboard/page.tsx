@@ -1,11 +1,17 @@
 import { db } from "@/db";
 import { students, payments, extraCharges } from "@/db/schema";
 import { sql, desc, eq, and, gte, lt } from "drizzle-orm";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { formatCurrency } from "@/lib/utils";
 import { getAllFamilySummaries } from "@/lib/family";
-import { Users, IndianRupee, TrendingUp, Calendar, Plus, Receipt } from "lucide-react";
+import { Users, IndianRupee, TrendingUp, Calendar } from "lucide-react";
 import Link from "next/link";
 import styles from "./dashboard.module.css";
+import RecentPaymentsTable from "./RecentPaymentsTable";
+import LinkButton from "@/components/ui/LinkButton";
+
+/** Both dashboard panels stay short on purpose — the full lists are a click away. */
+const RECENT_PAYMENTS_SHOWN = 5;
+const TOP_OUTSTANDING_SHOWN = 5;
 
 export default async function DashboardPage() {
   // Fetch stats directly in server component
@@ -49,7 +55,8 @@ export default async function DashboardPage() {
   
   const totalOutstanding = totalFeeExpected + totalExtraCharges - totalCollected;
 
-  // 5. Recent Payments (last 10)
+  // 5. Recent Payments — the panel shows a short digest and links to the full,
+  // paginated ledger rather than growing without limit.
   const recentPayments = await db
     .select({
       id: payments.id,
@@ -63,7 +70,7 @@ export default async function DashboardPage() {
     .from(payments)
     .leftJoin(students, eq(payments.studentId, students.id))
     .orderBy(desc(payments.paymentDate))
-    .limit(10);
+    .limit(RECENT_PAYMENTS_SHOWN);
 
   // 6. Top Outstanding Balances
   // Fees are pooled across siblings, so outstanding amounts are listed per
@@ -90,12 +97,17 @@ export default async function DashboardPage() {
     })
     .filter((f) => f.balance > 0)
     .sort((a, b) => b.balance - a.balance)
-    .slice(0, 5);
+    .slice(0, TOP_OUTSTANDING_SHOWN);
 
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Dashboard Overview</h1>
+        <div>
+          <h1 className={styles.title}>Dashboard Overview</h1>
+          <p className={styles.subtitle}>
+            Outstanding amounts are pooled per family — siblings share one balance.
+          </p>
+        </div>
       </div>
 
       <div className={styles.statsGrid}>
@@ -144,49 +156,31 @@ export default async function DashboardPage() {
         <div className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Recent Payments</h2>
-            <Link href="/dashboard/bills" className={styles.btnSecondary} style={{ padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}>
-              View All
-            </Link>
+            <LinkButton href="/dashboard/bills" size="sm">
+              View all
+            </LinkButton>
           </div>
           
           <div className={styles.tableWrap}>
-            {recentPayments.length > 0 ? (
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>Receipt No</th>
-                    <th>Date</th>
-                    <th>Student Name</th>
-                    <th>Class</th>
-                    <th>Amount</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {recentPayments.map((payment) => (
-                    <tr key={payment.id}>
-                      <td>{payment.receiptNo}</td>
-                      <td>{formatDate(payment.paymentDate)}</td>
-                      <td>{payment.studentName || 'Unknown'}</td>
-                      <td>{payment.studentClass || '-'}</td>
-                      <td className={`${styles.amount} ${styles.amountPositive}`}>
-                        +{formatCurrency(payment.amount)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <div className={styles.emptyState}>
-                <Receipt size={40} style={{ opacity: 0.2, margin: '0 auto 1rem' }} />
-                <p>No recent payments found.</p>
-              </div>
-            )}
+            <RecentPaymentsTable
+              payments={recentPayments.map((payment) => ({
+                id: payment.id,
+                receiptNo: payment.receiptNo,
+                paymentDate: payment.paymentDate as unknown as number,
+                studentName: payment.studentName,
+                studentClass: payment.studentClass,
+                amount: payment.amount,
+              }))}
+            />
           </div>
         </div>
 
         <div className={styles.section}>
           <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Top Outstanding (pooled per family)</h2>
+            <h2 className={styles.sectionTitle}>Top Outstanding</h2>
+            <LinkButton href="/dashboard/students" size="sm">
+              All students
+            </LinkButton>
           </div>
 
           <div className={styles.list}>

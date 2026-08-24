@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 /**
  * Proxy replaces middleware in Next.js 16+.
  * Checks for the NextAuth session cookie and redirects unauthenticated
- * users away from the /dashboard routes.
+ * users away from the /dashboard and /print routes.
  * 
  * We intentionally avoid importing auth/db modules here to keep the
  * proxy lightweight and free of native Node module dependencies.
@@ -24,5 +24,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  // /print holds the standalone receipt documents the dashboard prints from.
+  matcher: ["/dashboard/:path*", "/print/:path*"],
 };

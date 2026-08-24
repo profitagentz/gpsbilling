@@ -1,0 +1,32 @@
+.document {
+  min-height: 100vh;
+  background: #e9eaef;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* The page box owns the margins so the sheet never has to reserve them and
+   can never push its own header past the top of the paper. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  .document {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    background: #ffffff;
+  }
+}
+
+@media (max-width: 640px) {
+  .document {
+    padding: 0;
+    background: #ffffff;
+  }
+}

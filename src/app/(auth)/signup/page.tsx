@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "./signup.module.css";
+import Button from "@/components/ui/Button";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -15,16 +16,15 @@ export default function SignupPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [strength, setStrength] = useState(0);
 
-  useEffect(() => {
-    // Simple password strength check
-    let s = 0;
-    if (password.length > 0) s += 1;
-    if (password.length >= 8) s += 1;
-    if (/[A-Z]/.test(password) && /[a-z]/.test(password)) s += 1;
-    if (/[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) s += 1;
-    setStrength(s);
+  // Simple password strength check — derived from the password, not stored.
+  const strength = useMemo(() => {
+    let score = 0;
+    if (password.length > 0) score += 1;
+    if (password.length >= 8) score += 1;
+    if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score += 1;
+    if (/[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) score += 1;
+    return score;
   }, [password]);
 
   const getStrengthColor = () => {
@@ -78,9 +78,8 @@ export default function SignupPage() {
       setTimeout(() => {
         router.push("/login");
       }, 2000);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to sign up");
       setIsLoading(false);
     }
   };
@@ -171,21 +170,18 @@ export default function SignupPage() {
           />
         </div>
 
-        <button 
-          type="submit" 
-          className="btn btn-primary mt-4" 
-          style={{ width: "100%" }}
-          disabled={isLoading || !!success}
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          className="mt-4"
+          block
+          loading={isLoading}
+          loadingText="Creating account…"
+          disabled={!!success}
         >
-          {isLoading ? (
-            <>
-              <div className="spinner" style={{ width: "1rem", height: "1rem", borderWidth: "2px" }}></div>
-              Creating account...
-            </>
-          ) : (
-            "Create Account"
-          )}
-        </button>
+          Create Account
+        </Button>
       </form>
 
       <div className={styles.footer}>

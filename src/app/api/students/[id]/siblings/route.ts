@@ -5,6 +5,7 @@ import { eq, or, and } from "drizzle-orm";
 import { auth } from "@/lib/auth";
 import { generateId } from "@/lib/utils";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function GET(request: Request, ctx: any) {
   try {
     const session = await auth();
@@ -27,6 +28,7 @@ export async function GET(request: Request, ctx: any) {
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function POST(request: Request, ctx: any) {
   try {
     const session = await auth();
@@ -58,6 +60,7 @@ export async function POST(request: Request, ctx: any) {
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function DELETE(request: Request, ctx: any) {
   try {
     const session = await auth();

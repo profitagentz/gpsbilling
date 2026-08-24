@@ -1,23 +1,60 @@
 .container {
   display: flex;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
+  min-height: 100vh;
+  width: 100%;
   background-color: var(--bg-primary);
 }
 
 .main {
   flex: 1;
-  overflow-y: auto;
-  padding: 2rem;
-  position: relative;
+  min-width: 0;
+  overflow-x: hidden;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 769px) {
+  .container {
+    /* The sidebar is fixed height and the content scrolls beside it. */
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .main {
+    overflow-y: auto;
+  }
 }
 
 @media (max-width: 768px) {
   .main {
     padding: 1rem;
-    padding-top: 4rem; /* Space for mobile header/hamburger */
+    /* Clears the fixed mobile bar. */
+    padding-top: calc(56px + env(safe-area-inset-top) + 1rem);
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ── Print ─────────────────────────────────────────────────────────
+   The shell is a fixed-height flex box with its own scrolling pane, so
+   anything printed from inside it was clipped to the visible slice —
+   which is what cut the top off the receipt. For print it collapses to
+   ordinary flowing content with the sidebar removed. */
+@media print {
+  .container {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .main {
+    display: block;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
   }
 }

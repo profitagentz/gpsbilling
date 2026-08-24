@@ -1,37 +1,50 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import styles from "./settings.module.css";
+import { useEffect, useState } from "react";
 import { Save } from "lucide-react";
+import styles from "./settings.module.css";
+import PageHeader from "@/components/ui/PageHeader";
+import Button from "@/components/ui/Button";
+import PhotoField from "@/components/PhotoField";
+import { useToast } from "@/components/Toast";
+
+interface SchoolSettings {
+  name?: string;
+  address?: string;
+  email?: string;
+  phone?: string;
+  logoUrl?: string;
+}
 
 export default function SettingsPage() {
+  const toast = useToast();
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [settings, setSettings] = useState<any>({ name: "" });
+  const [settings, setSettings] = useState<SchoolSettings>({ name: "" });
   const [logo, setLogo] = useState<File | null>(null);
-  const [message, setMessage] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/settings")
-      .then(res => res.json())
-      .then(data => {
-        if (data.name) setSettings(data);
-        setLoading(false);
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.name) setSettings(data);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error(err);
-        setLoading(false);
-      });
+        setError("Could not load your school settings.");
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSaving(true);
-    setMessage("");
-    
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
-    
+    setError(null);
+
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+
     try {
       const res = await fetch("/api/settings", {
         method: "PUT",
@@ -44,95 +57,113 @@ export default function SettingsPage() {
         }),
       });
 
-      if (res.ok) {
-        if (logo) {
-          const logoData = new FormData();
-          logoData.append("logo", logo);
-          const logoRes = await fetch("/api/settings/logo", {
-            method: "POST",
-            body: logoData
-          });
-          const logoJson = await logoRes.json();
-          if (logoJson.logoUrl) {
-            setSettings({ ...settings, ...data, logoUrl: logoJson.logoUrl });
-          }
-        } else {
-          setSettings({ ...settings, ...data });
-        }
-        setMessage("Settings saved successfully!");
-      } else {
-        setMessage("Failed to save settings.");
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setError(body.error || "The settings could not be saved.");
+        return;
       }
-    } catch (error) {
-      console.error(error);
-      setMessage("An error occurred.");
+
+      let logoUrl = settings.logoUrl;
+
+      if (logo) {
+        const logoData = new FormData();
+        logoData.append("logo", logo);
+        const logoRes = await fetch("/api/settings/logo", { method: "POST", body: logoData });
+        const logoJson = await logoRes.json().catch(() => ({}));
+        if (logoRes.ok && logoJson.logoUrl) {
+          logoUrl = logoJson.logoUrl;
+          setLogo(null);
+        } else {
+          // The text fields did save — say precisely what did not.
+          toast.warning("Settings saved", "The logo could not be uploaded.");
+        }
+      }
+
+      setSettings({ ...settings, ...(data as SchoolSettings), logoUrl });
+      toast.success("Settings saved", "Receipts will use these details.");
+    } catch (err) {
+      console.error(err);
+      setError("The settings could not be saved. Check your connection and try again.");
     } finally {
       setSaving(false);
-      setTimeout(() => setMessage(""), 3000);
     }
   };
 
-  if (loading) return <div className={styles.container}>Loading...</div>;
+  if (loading) {
+    return (
+      <div className={styles.container} aria-busy="true" aria-label="Loading settings">
+        <div className={`${styles.skeleton} ${styles.skeletonHeader}`} />
+        <div className={`${styles.skeleton} ${styles.skeletonSection}`} />
+        <div className={`${styles.skeleton} ${styles.skeletonSectionShort}`} />
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>School Settings</h1>
-      
+      <PageHeader
+        title="School Settings"
+        subtitle="These details appear on every fee receipt you print."
+      />
+
       <form onSubmit={handleSubmit} className={styles.form}>
-        <div className={styles.section}>
+        <section className={styles.section}>
           <h3>Basic Details</h3>
-          <p className={styles.description}>These details will appear on the fee receipts.</p>
-          
+          <p className={styles.description}>Shown in the header of each receipt.</p>
+
           <div className={styles.grid}>
             <div className={styles.field}>
-              <label>School Name *</label>
-              <input type="text" name="name" required defaultValue={settings.name} />
+              <label htmlFor="name">
+                School Name<span className={styles.required}> *</span>
+              </label>
+              <input id="name" type="text" name="name" required defaultValue={settings.name} />
             </div>
-            
-            <div className={styles.field}>
-              <label>Email</label>
-              <input type="email" name="email" defaultValue={settings.email} />
-            </div>
-            
-            <div className={styles.field}>
-              <label>Phone</label>
-              <input type="text" name="phone" defaultValue={settings.phone} />
-            </div>
-            
-            <div className={styles.field} style={{ gridColumn: '1 / -1' }}>
-              <label>Address</label>
-              <textarea name="address" rows={3} defaultValue={settings.address}></textarea>
-            </div>
-          </div>
-        </div>
 
-        <div className={styles.section}>
-          <h3>School Logo</h3>
-          <div className={styles.logoSection}>
-            {settings.logoUrl && (
-              <img src={settings.logoUrl} alt="Logo" className={styles.logoPreview} />
-            )}
             <div className={styles.field}>
-              <input 
-                type="file" 
-                accept="image/*" 
-                onChange={(e) => setLogo(e.target.files?.[0] || null)}
-                className={styles.fileInput}
+              <label htmlFor="email">Email</label>
+              <input id="email" type="email" name="email" defaultValue={settings.email} />
+            </div>
+
+            <div className={styles.field}>
+              <label htmlFor="phone">Phone</label>
+              <input
+                id="phone"
+                type="tel"
+                inputMode="tel"
+                name="phone"
+                defaultValue={settings.phone}
               />
             </div>
-          </div>
-        </div>
 
-        {message && (
-          <div className={message.includes("success") ? styles.successMessage : styles.errorMessage}>
-            {message}
+            <div className={`${styles.field} ${styles.fieldWide}`}>
+              <label htmlFor="address">Address</label>
+              <textarea id="address" name="address" rows={3} defaultValue={settings.address} />
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h3>School Logo</h3>
+          <p className={styles.description}>Printed at the top left of every receipt.</p>
+          <PhotoField onChange={setLogo} currentUrl={settings.logoUrl} />
+        </section>
+
+        {error && (
+          <div className={styles.errorMessage} role="alert">
+            {error}
           </div>
         )}
 
         <div className={styles.actions}>
-          <button type="submit" disabled={saving} className={styles.submitBtn}>
-            {saving ? "Saving..." : <><Save size={18} /> Save Settings</>}
-          </button>
+          <Button
+            type="submit"
+            variant="primary"
+            icon={<Save size={16} />}
+            loading={saving}
+            loadingText="Saving…"
+          >
+            Save Settings
+          </Button>
         </div>
       </form>
     </div>

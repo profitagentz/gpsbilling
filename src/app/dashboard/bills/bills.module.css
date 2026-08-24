@@ -1,168 +1,135 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.exportShort {
+  display: none;
 }
 
-.title {
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.exportBtn {
-  background: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.exportBtn:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-focus);
-}
-
+/* ── Stats ─────────────────────────────────────────────────────── */
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
 .statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
-  backdrop-filter: blur(10px);
+  padding: 14px 16px;
+  min-width: 0;
 }
 
-.statCard h3 {
+.statLabel {
   color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .statValue {
-  font-size: 28px;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
-.filters {
+.statValueLoading {
+  color: var(--text-muted);
+}
+
+/* ── Filters ───────────────────────────────────────────────────── */
+.dateRange {
   display: flex;
-  gap: 16px;
-  background: var(--bg-card);
-  padding: 16px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.searchInput {
-  flex: 1;
-  min-width: 200px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  outline: none;
-  transition: var(--transition);
-}
-
-.searchInput:focus {
-  border-color: var(--border-focus);
-}
-
-.dateFilters {
-  display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 8px;
+  flex: 1 1 260px;
+  min-width: 0;
 }
 
-.dateInput {
+.dateField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.dateLabel {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.dateField input {
+  width: 100%;
+  padding: 9px 10px;
   background: var(--bg-input);
   border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 10px;
   border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
   outline: none;
+  min-height: 40px;
   color-scheme: dark;
 }
 
-.dateSeparator {
-  color: var(--text-secondary);
-  font-size: 14px;
+.dateField input:focus {
+  border-color: var(--border-focus);
 }
 
-.tableContainer {
+/* ── Table card ────────────────────────────────────────────────── */
+.tableCard {
   background: var(--bg-card);
-  border-radius: var(--radius);
   border: 1px solid var(--border);
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.table th {
-  padding: 16px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--border);
-}
-
-.table td {
-  padding: 16px;
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-}
-
-.table tr:last-child td {
-  border-bottom: none;
-}
-
-.table tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
 }
 
 .receiptNo {
-  font-family: monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
   color: var(--accent-secondary);
+  overflow-wrap: anywhere;
 }
 
-.studentName {
+.studentLink {
+  color: var(--text-primary);
   font-weight: 500;
+  text-decoration: none;
+}
+
+.studentLink:hover {
+  color: var(--accent-secondary);
+  text-decoration: underline;
 }
 
 .amount {
-  font-weight: 600;
   color: var(--accent-success);
+  white-space: nowrap;
 }
 
 .modeBadge {
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
   background: var(--bg-input);
   border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .modeBadge.cash {
@@ -171,34 +138,83 @@
   border-color: rgba(0, 210, 160, 0.2);
 }
 
-.modeBadge.upi, .modeBadge.card, .modeBadge.bank {
+.modeBadge.upi,
+.modeBadge.card,
+.modeBadge.bank_transfer,
+.modeBadge.online {
   background: rgba(108, 92, 231, 0.1);
   color: var(--accent-secondary);
   border-color: rgba(108, 92, 231, 0.2);
 }
 
-.actions {
-  text-align: right;
+/* ── Loading ───────────────────────────────────────────────────── */
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.viewBtn {
-  background: transparent;
-  color: var(--accent-primary);
-  border: 1px solid var(--accent-primary);
-  padding: 6px 12px;
+.skeletonRow {
+  height: 46px;
   border-radius: var(--radius-sm);
-  text-decoration: none;
-  font-size: 13px;
-  transition: var(--transition);
+  background: linear-gradient(
+    90deg,
+    var(--bg-input) 0%,
+    var(--bg-card-hover) 50%,
+    var(--bg-input) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
 }
 
-.viewBtn:hover {
-  background: var(--accent-primary);
-  color: white;
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
-.loading, .emptyState {
-  padding: 48px;
-  text-align: center;
-  color: var(--text-secondary);
+@media (prefers-reduced-motion: reduce) {
+  .skeletonRow { animation-duration: 3s; }
+}
+
+@media (max-width: 860px) {
+  .statsGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .statCard {
+    padding: 12px;
+  }
+
+  .statValue {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .statsGrid {
+    /* Three stat cards side by side stop being readable around here. */
+    grid-template-columns: 1fr;
+  }
+
+  .statCard {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tableCard {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .exportFull {
+    display: none;
+  }
+
+  .exportShort {
+    display: inline;
+  }
 }

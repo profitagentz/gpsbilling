@@ -5,6 +5,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "./login.module.css";
+import Button from "@/components/ui/Button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -28,13 +29,17 @@ export default function LoginPage() {
 
       if (result?.error) {
         setError("Invalid email or password");
-      } else {
-        router.push("/dashboard");
-        router.refresh();
+        setIsLoading(false);
+        return;
       }
+
+      // The button keeps its spinner until the dashboard takes over — resetting
+      // it here would flash "Sign In" back while the navigation is still going.
+      router.push("/dashboard");
+      router.refresh();
     } catch (err) {
+      console.error(err);
       setError("An unexpected error occurred. Please try again.");
-    } finally {
       setIsLoading(false);
     }
   };
@@ -81,25 +86,20 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <button 
-          type="submit" 
-          className="btn btn-primary" 
-          style={{ width: "100%" }}
-          disabled={isLoading}
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          block
+          loading={isLoading}
+          loadingText="Signing in…"
         >
-          {isLoading ? (
-            <>
-              <div className="spinner" style={{ width: "1rem", height: "1rem", borderWidth: "2px" }}></div>
-              Signing in...
-            </>
-          ) : (
-            "Sign In"
-          )}
-        </button>
+          Sign In
+        </Button>
       </form>
 
       <div className={styles.footer}>
-        Don't have an account?{" "}
+        Don&apos;t have an account?{" "}
         <Link href="/signup" className={styles.link}>
           Sign up
         </Link>

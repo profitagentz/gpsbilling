@@ -1,430 +1,158 @@
 .container {
-  padding: 24px;
-}
-
-.header {
-  margin-bottom: 24px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.backBtn {
-  background: transparent;
-  border: none;
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
-  cursor: pointer;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  text-decoration: none;
 }
 
-.backBtn:hover {
+.backLink:hover {
   color: var(--text-primary);
+}
+
+/* Long words in the Delete button hide on narrow screens; the icon carries it. */
+.actionFull {
+  display: inline;
 }
 
 .content {
   display: grid;
-  grid-template-columns: 350px 1fr;
-  gap: 24px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* Dimmed while the ledger is being pulled again after a payment or a charge. */
+.contentRefreshing {
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.leftCol,
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 24px;
+  padding: 18px;
+  min-width: 0;
 }
 
+/* ── Profile ───────────────────────────────────────────────────── */
 .profileHeader {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 24px;
-  padding-bottom: 24px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
 }
 
-.photoLarge {
-  width: 120px;
-  height: 120px;
+.photoLarge,
+.avatarLarge {
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
+  margin-bottom: 12px;
+  border: 3px solid var(--bg-input);
+}
+
+.photoLarge {
   object-fit: cover;
-  margin-bottom: 16px;
-  border: 4px solid var(--bg-input);
 }
 
 .avatarLarge {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
   background: var(--accent-primary);
-  color: white;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 48px;
+  font-size: 2rem;
   font-weight: 600;
-  margin-bottom: 16px;
-  border: 4px solid var(--bg-input);
 }
 
 .profileHeader h2 {
-  margin: 0 0 8px 0;
-  font-size: 20px;
+  margin: 0 0 4px;
+  font-size: 1.0625rem;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .profileHeader p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 0.8125rem;
 }
 
 .detailsList {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
+  margin: 0;
 }
 
 .detailItem {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.8125rem;
 }
 
-.detailItem span:first-child {
+.detailItem dt {
   color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
-.detailItem span:last-child {
+.detailItem dd {
+  margin: 0;
   color: var(--text-primary);
   font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
+/* ── Section headers ───────────────────────────────────────────── */
 .cardHeaderFlex {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
 
 .cardHeaderFlex h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 1rem;
   color: var(--text-primary);
 }
 
-.actionBtn {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-size: 13px;
-  transition: var(--transition);
-}
-
-.actionBtn:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-focus);
-}
-
-.dangerBtn {
-  background: var(--bg-input);
-  border: 1px solid var(--accent-danger);
-  color: var(--accent-danger);
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-size: 13px;
-  transition: var(--transition);
-}
-
-.dangerBtn:hover {
-  background: var(--accent-danger);
-  color: white;
-}
-
-.feeGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.feeBox {
-  background: var(--bg-input);
-  padding: 16px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.feeBox span {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.feeBox strong {
-  font-size: 20px;
-  color: var(--text-primary);
-}
-
-.textSuccess { color: var(--accent-success) !important; }
-.textDanger { color: var(--accent-danger) !important; }
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.table th, .table td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  font-size: 14px;
-}
-
-.table th {
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.table td {
-  color: var(--text-primary);
-}
-
-.emptyText {
-  color: var(--text-muted);
-  font-size: 14px;
-  text-align: center;
-  padding: 24px 0;
-  margin: 0;
-}
-
-.modalOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 32px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: var(--shadow-lg);
-}
-
-.modal h3 {
-  margin: 0 0 24px 0;
-  color: var(--text-primary);
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.field label {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.field input, .field select {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px;
-  color: var(--text-primary);
-  outline: none;
-}
-
-.field input:focus, .field select:focus {
-  border-color: var(--border-focus);
-}
-
-.modalActions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.modalActions button {
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.modalActions button[type="button"] {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-}
-
-.submitBtn {
-  background: var(--accent-primary);
-  border: none;
-  color: white;
-}
-
-.submitBtn:hover {
-  background: var(--accent-secondary);
-}
-
-.loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 50vh;
-  color: var(--text-secondary);
-}
-
-.siblingList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.siblingItem {
-  display: block;
-  padding: 12px;
-  background: var(--bg-input);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 14px;
-  border: 1px solid transparent;
-  transition: var(--transition);
-}
-
-.siblingItem:hover {
-  border-color: var(--border-focus);
-  background: var(--bg-card-hover);
-}
-
-.siblingName {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.siblingMeta {
-  display: block;
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-/* ── Family switcher ──────────────────────────────────────────── */
-.familySwitcher {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 20px;
-  margin-bottom: 24px;
-}
-
-.switcherLabel {
-  display: block;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-secondary);
-  margin-bottom: 12px;
-}
-
-.switcherTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.switcherTab {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  transition: var(--transition);
-}
-
-.switcherTab:hover {
-  border-color: var(--border-focus);
-  background: var(--bg-card-hover);
-}
-
-.switcherTabActive {
-  border-color: var(--accent-primary);
-  background: var(--accent-primary);
-  color: white;
-}
-
-.switcherMeta {
-  font-size: 11px;
-  opacity: 0.75;
+.subTitle {
+  font-size: 0.75rem;
   font-weight: 400;
-}
-
-/* ── Pooled fee card ──────────────────────────────────────────── */
-.poolCard {
-  border-color: var(--border-focus);
-}
-
-.outstandingBox {
-  background: var(--bg-input);
-  border-radius: var(--radius-sm);
-  padding: 20px;
-  margin-bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.outstandingBox > span {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.outstandingBox > strong {
-  font-size: 32px;
-  line-height: 1.1;
-}
-
-.poolNote {
-  margin: 6px 0 0 0;
-  font-size: 12px;
-  line-height: 1.5;
   color: var(--text-secondary);
 }
 
 .pill {
-  font-size: 11px;
-  padding: 4px 10px;
+  font-size: 0.6875rem;
+  padding: 3px 9px;
   border-radius: 999px;
   background: var(--bg-input);
   border: 1px solid var(--border);
@@ -432,36 +160,99 @@
   white-space: nowrap;
 }
 
-.subTitle {
-  font-size: 13px;
-  font-weight: 400;
+/* ── Fee pool ──────────────────────────────────────────────────── */
+.poolCard {
+  border-color: var(--border-focus);
+}
+
+.outstandingBox {
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.outstandingBox > span {
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 
+.outstandingBox > strong {
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.poolNote {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.feeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.feeBox {
+  background: var(--bg-input);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.feeBox span {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.feeBox strong {
+  font-size: 1rem;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.textSuccess { color: var(--accent-success) !important; }
+.textDanger { color: var(--accent-danger) !important; }
+
 .breakdown {
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
 .breakdown h4 {
-  margin: 0 0 12px 0;
-  font-size: 14px;
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
+/* Applies to the desktop row and to the mobile card the same table renders. */
 .rowHighlight td {
   background: var(--bg-input);
+}
+
+.rowHighlight {
+  border-color: var(--accent-primary);
 }
 
 .rowTotal td {
   font-weight: 600;
   color: var(--text-primary);
+  border-top: 1px solid var(--border);
 }
 
 .inlineLink {
-  color: var(--accent-primary);
+  color: var(--accent-secondary);
   text-decoration: none;
 }
 
@@ -469,29 +260,312 @@
   text-decoration: underline;
 }
 
-.modalNote {
-  margin: -12px 0 20px 0;
-  font-size: 13px;
+.ledgerToolbar {
+  margin-bottom: 12px;
+}
+
+/* The ledger toolbars sit inside a card already — drop the second frame. */
+.ledgerToolbar > div {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.emptyText {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 22px 0;
+  margin: 0;
+}
+
+/* ── Siblings ──────────────────────────────────────────────────── */
+.siblingList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.siblingItem {
+  display: block;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.siblingItem:hover {
+  border-color: var(--border-focus);
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.siblingName {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 2px;
+}
+
+.siblingMeta {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
   line-height: 1.5;
+}
+
+/* ── Family switcher ───────────────────────────────────────────── */
+.familySwitcher {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.switcherLabel {
+  display: block;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.switcherTabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.switcherTab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.switcherTab:hover {
+  border-color: var(--border-focus);
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.switcherTabActive {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.switcherTabActive:hover {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.switcherMeta {
+  font-size: 0.6875rem;
+  opacity: 0.75;
+  font-weight: 400;
+}
+
+/* ── Dialogs ───────────────────────────────────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1100;
+  animation: fade 0.15s ease-out;
+}
+
+.modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: rise 0.18s ease-out;
+}
+
+.modal h3 {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  color: var(--text-primary);
+}
+
+.modalNote {
+  margin: 0 0 18px;
+  font-size: 0.8125rem;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
-.modal select {
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.field input,
+.field select {
   background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 10px;
+  padding: 10px 12px;
   color: var(--text-primary);
+  /* 16px keeps iOS Safari from zooming when the field takes focus. */
+  font-size: 1rem;
   outline: none;
+  min-height: 44px;
 }
 
-.submitBtn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.field input:focus,
+.field select:focus {
+  border-color: var(--border-focus);
 }
 
-@media (max-width: 900px) {
+.formError {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.25);
+  color: var(--accent-danger);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ── Skeletons ─────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 0%,
+    var(--bg-card-hover) 50%,
+    var(--bg-card) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.skeletonHeader { height: 56px; }
+.skeletonCardTall { height: 300px; }
+.skeletonCardShort { height: 160px; }
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation-duration: 3s; }
+}
+
+@media (max-width: 1024px) {
   .content {
     grid-template-columns: 1fr;
+  }
+
+  .feeGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 14px;
+  }
+
+  .outstandingBox > strong {
+    font-size: 1.5rem;
+  }
+
+  .cardHeaderFlex h3 {
+    font-size: 0.9375rem;
+  }
+
+  .modalOverlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    max-width: none;
+    max-height: 92vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-bottom: none;
+    padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+    animation: sheet 0.2s ease-out;
+  }
+
+  .modalActions {
+    flex-direction: column-reverse;
+  }
+}
+
+@keyframes sheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (max-width: 420px) {
+  .actionFull {
+    display: none;
   }
 }

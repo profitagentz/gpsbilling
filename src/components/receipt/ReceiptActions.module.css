@@ -1,0 +1,20 @@
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Below the width where the payments table becomes a stack of cards the three
+   buttons drop their labels and stand as icons, which keeps them on one line. */
+@media (max-width: 900px) {
+  .label {
+    display: none;
+  }
+
+  /* The buttons keep a gap for the label that is no longer there. */
+  .actions > * {
+    gap: 0;
+  }
+}
