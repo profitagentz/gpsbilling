@@ -89,6 +89,26 @@ export default function SettingsPage() {
     }
   };
 
+  const handleRemoveLogo = async () => {
+    setError(null);
+
+    try {
+      const res = await fetch("/api/settings/logo", { method: "DELETE" });
+
+      if (!res.ok) {
+        setError("The logo could not be removed. Please try again.");
+        return;
+      }
+
+      setLogo(null);
+      setSettings((current) => ({ ...current, logoUrl: undefined }));
+      toast.success("Logo removed", "Receipts will print without a logo.");
+    } catch (err) {
+      console.error(err);
+      setError("The logo could not be removed. Check your connection and try again.");
+    }
+  };
+
   if (loading) {
     return (
       <div className={styles.container} aria-busy="true" aria-label="Loading settings">
@@ -145,7 +165,11 @@ export default function SettingsPage() {
         <section className={styles.section}>
           <h3>School Logo</h3>
           <p className={styles.description}>Printed at the top left of every receipt.</p>
-          <PhotoField onChange={setLogo} currentUrl={settings.logoUrl} />
+          <PhotoField
+            onChange={setLogo}
+            currentUrl={settings.logoUrl}
+            onRemove={handleRemoveLogo}
+          />
         </section>
 
         {error && (

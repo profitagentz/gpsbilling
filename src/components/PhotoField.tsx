@@ -13,12 +13,16 @@ const MAX_BYTES = 5 * 1024 * 1024;
 export default function PhotoField({
   onChange,
   currentUrl,
+  onRemove,
 }: {
   onChange: (file: File | null) => void;
   currentUrl?: string | null;
+  /** When given, the already-saved image can be removed, not just a new pick. */
+  onRemove?: () => void | Promise<void>;
 }) {
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [removing, setRemoving] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Object URLs hold on to the file until they are released.
@@ -51,7 +55,20 @@ export default function PhotoField({
     if (inputRef.current) inputRef.current.value = "";
   };
 
+  const removeSaved = async () => {
+    if (!onRemove) return;
+    setError(null);
+    setRemoving(true);
+    try {
+      await onRemove();
+    } finally {
+      setRemoving(false);
+    }
+  };
+
   const shown = preview || currentUrl;
+  // A fresh pick is only discarded locally; a saved image needs the caller.
+  const canRemove = Boolean(preview) || Boolean(currentUrl && onRemove);
 
   return (
     <div className={styles.wrapper}>
@@ -69,9 +86,14 @@ export default function PhotoField({
           <button type="button" className={styles.pickBtn} onClick={() => inputRef.current?.click()}>
             {shown ? "Change photo" : "Choose photo"}
           </button>
-          {preview && (
-            <button type="button" className={styles.clearBtn} onClick={clear}>
-              <X size={14} /> Remove
+          {canRemove && (
+            <button
+              type="button"
+              className={styles.clearBtn}
+              onClick={preview ? clear : removeSaved}
+              disabled={removing}
+            >
+              <X size={14} /> {removing ? "Removing…" : "Remove"}
             </button>
           )}
           <span className={styles.hint}>JPG or PNG, up to 5 MB</span>
