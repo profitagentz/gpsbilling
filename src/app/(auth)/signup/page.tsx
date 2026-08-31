@@ -12,7 +12,9 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [adminSecret, setAdminSecret] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showAdminSecret, setShowAdminSecret] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -49,6 +51,12 @@ export default function SignupPage() {
     setError("");
     setSuccess("");
 
+    if (!adminSecret.trim()) {
+      setError("Admin secret is required to create an account");
+      setIsLoading(false);
+      return;
+    }
+
     if (password !== confirmPassword) {
       setError("Passwords do not match");
       setIsLoading(false);
@@ -65,7 +73,7 @@ export default function SignupPage() {
       const res = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, email, password, adminSecret }),
       });
 
       const data = await res.json();
@@ -87,12 +95,39 @@ export default function SignupPage() {
   return (
     <div className={`card animate-fade-in ${styles.container}`}>
       <h1 className={styles.title}>Create Account</h1>
-      <p className={styles.subtitle}>Get started with School Fees</p>
+      <p className={styles.subtitle}>
+        Account creation is restricted — an admin secret is required
+      </p>
 
       {error && <div className={styles.error}>{error}</div>}
       {success && <div className={styles.success}>{success}</div>}
 
       <form onSubmit={handleSubmit}>
+        <div className={styles.formGroup}>
+          <label htmlFor="adminSecret">Admin Secret</label>
+          <input
+            id="adminSecret"
+            type={showAdminSecret ? "text" : "password"}
+            value={adminSecret}
+            onChange={(e) => setAdminSecret(e.target.value)}
+            placeholder="Enter the admin secret"
+            autoComplete="off"
+            required
+            disabled={isLoading || !!success}
+          />
+          <button
+            type="button"
+            className={styles.passwordToggle}
+            onClick={() => setShowAdminSecret(!showAdminSecret)}
+            tabIndex={-1}
+          >
+            {showAdminSecret ? "Hide" : "Show"}
+          </button>
+          <div className={styles.hint}>
+            Ask the administrator for this. Without it, no account can be created.
+          </div>
+        </div>
+
         <div className={styles.formGroup}>
           <label htmlFor="name">Full Name</label>
           <input

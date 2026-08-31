@@ -56,6 +56,12 @@ Before the first deploy, add these under **Settings → Environment Variables**:
 | `NEXTAUTH_SECRET` | `openssl rand -base64 32` — generate a **new** one, don't reuse the dev value |
 | `TURSO_DATABASE_URL` | from step 1 |
 | `TURSO_AUTH_TOKEN` | from step 1 |
+| `ADMIN_SIGNUP_SECRET` | `openssl rand -base64 24` — the passphrase required on `/signup` |
+
+`ADMIN_SIGNUP_SECRET` gates account creation: `/signup` asks for it and the API
+rejects anything that doesn't match. **If the variable is unset, signup is
+closed entirely** (503) — so set it before you need to create the first account.
+Share it only with people who should be able to register.
 
 > **Do not set `NEXTAUTH_URL` on Vercel.** Auth.js infers the origin from the
 > deployment. Copying the local `NEXTAUTH_URL=http://localhost:3000` into

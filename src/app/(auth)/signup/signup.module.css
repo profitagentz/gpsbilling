@@ -94,3 +94,9 @@
 .link:hover {
   text-decoration: underline;
 }
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
