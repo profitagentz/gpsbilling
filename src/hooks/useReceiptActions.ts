@@ -2,8 +2,14 @@
 
 import { useCallback } from "react";
 import { useToast } from "@/components/Toast";
+import { readStoredPaperSize } from "@/hooks/usePaperSize";
+import { PRINT_READY_ATTR } from "@/components/receipt/ReceiptPageSize";
+import type { PaperSize } from "@/lib/receipt-paper";
 
 const PRINT_FRAME_ID = "receipt-print-frame";
+
+/** Roughly the printable width of each paper, in CSS pixels at 96dpi. */
+const FRAME_WIDTH: Record<PaperSize, number> = { a4: 794, "80mm": 302, "58mm": 219 };
 
 /**
  * Prints a URL without leaving the current page.
@@ -13,8 +19,12 @@ const PRINT_FRAME_ID = "receipt-print-frame";
  * of the dashboard shell happened to be on screen. `load` only fires once the
  * iframe's images are in, and the print route renders on the server, so by the
  * time we call print() the sheet is complete.
+ *
+ * On a thermal roll the page box is only final once the receipt inside has
+ * been measured, so the frame also has to say it is ready before the dialog
+ * opens — otherwise the length printed is the fallback, not this receipt's.
  */
-function printDocument(url: string): Promise<void> {
+function printDocument(url: string, width: number): Promise<void> {
   return new Promise((resolve, reject) => {
     document.getElementById(PRINT_FRAME_ID)?.remove();
 
@@ -24,8 +34,10 @@ function printDocument(url: string): Promise<void> {
     frame.setAttribute("tabindex", "-1");
     // Kept on-screen-sized but off-canvas: a zero-sized or hidden frame is not
     // laid out, and some browsers then print a blank page.
+    // Sized to the target paper so the sheet has already settled at the width
+    // it will print at by the time the dialog opens.
     frame.style.cssText =
-      "position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;opacity:0;";
+      `position:fixed;left:-10000px;top:0;width:${width}px;height:1123px;border:0;opacity:0;`;
 
     let settled = false;
     const cleanup = () => {
@@ -37,8 +49,8 @@ function printDocument(url: string): Promise<void> {
     frame.onload = () => {
       if (settled) return;
       settled = true;
-      // One frame for layout and webfonts to settle before the snapshot.
-      setTimeout(() => {
+
+      whenPageBoxIsSet(frame).then(() => {
         try {
           frame.contentWindow?.focus();
           frame.contentWindow?.print();
@@ -48,7 +60,7 @@ function printDocument(url: string): Promise<void> {
         } finally {
           cleanup();
         }
-      }, 250);
+      });
     };
 
     frame.onerror = () => {
@@ -60,6 +72,30 @@ function printDocument(url: string): Promise<void> {
 
     frame.src = url;
     document.body.appendChild(frame);
+  });
+}
+
+/**
+ * Waits for the framed document to finish sizing its own page.
+ *
+ * It gives up after a moment and prints anyway: a receipt on a page box that
+ * is merely generous still comes out — one that never printed does not.
+ */
+function whenPageBoxIsSet(frame: HTMLIFrameElement, timeoutMs = 2000): Promise<void> {
+  const startedAt = Date.now();
+
+  return new Promise((resolve) => {
+    const check = () => {
+      const root = frame.contentDocument?.documentElement;
+      if (root?.hasAttribute(PRINT_READY_ATTR) || Date.now() - startedAt > timeoutMs) {
+        // One more frame for layout to settle after the box was rewritten.
+        setTimeout(resolve, 100);
+        return;
+      }
+      setTimeout(check, 50);
+    };
+
+    check();
   });
 }
 
@@ -98,10 +134,19 @@ export function useReceiptActions() {
     [toast]
   );
 
+  /**
+   * `paper` is only passed by the receipt page, which has a picker of its own.
+   * Everywhere else — the row buttons on the payments list — it falls back to
+   * whatever printer this machine was last set to.
+   */
   const printReceipt = useCallback(
-    async (billId: string) => {
+    async (billId: string, paper?: PaperSize) => {
+      const target = paper ?? readStoredPaperSize();
       try {
-        await printDocument(`/print/bills/${billId}`);
+        await printDocument(
+          `/print/bills/${billId}?paper=${target}`,
+          FRAME_WIDTH[target]
+        );
       } catch (error) {
         console.error(error);
         toast.error("Print failed", "The receipt could not be opened for printing.");

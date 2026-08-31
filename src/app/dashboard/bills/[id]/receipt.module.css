@@ -75,6 +75,11 @@
     width: calc(100% + 2rem);
   }
 
+  .actionsGroup {
+    gap: 6px;
+    min-width: 0;
+  }
+
   .actionsBar {
     position: sticky;
     top: 0;
@@ -99,12 +104,9 @@
    printing inside it captured only the visible slice and cut the top of
    the receipt off. The Print button avoids the problem entirely by
    printing the standalone /print document; these rules are here so the
-   browser's own print command produces the same sheet. */
-@page {
-  size: A4;
-  margin: 14mm;
-}
-
+   browser's own print command produces the same sheet. The @page box that
+   goes with them is injected by the page, since it depends on the paper
+   currently selected. */
 @media print {
   .actionsBar,
   .bottomActions {

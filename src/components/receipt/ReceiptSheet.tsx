@@ -1,22 +1,38 @@
 import { formatCurrency, formatDate, formatDateTime, formatPaymentMode } from "@/lib/utils";
 import type { BillDetails } from "@/lib/bill";
+import { DEFAULT_PAPER_SIZE, isRoll, type PaperSize } from "@/lib/receipt-paper";
 import styles from "./ReceiptSheet.module.css";
 
 /**
- * The receipt itself — one A4 sheet, identical on screen, on paper and in the
- * standalone print document. Nothing interactive lives in here, so the page
- * that shows it owns the buttons and this stays a pure rendering of the bill.
+ * The receipt itself — identical on screen, on paper and in the standalone
+ * print document. Nothing interactive lives in here, so the page that shows it
+ * owns the buttons and this stays a pure rendering of the bill.
+ *
+ * The same markup serves an A4 sheet and a thermal roll; only `paper` differs,
+ * and the stylesheet takes it from there. That keeps the two formats from ever
+ * drifting apart on what a receipt actually says.
  */
 export default function ReceiptSheet({
   bill,
   generatedAt,
+  paper = DEFAULT_PAPER_SIZE,
 }: {
   bill: BillDetails;
   /** Unix seconds. Passed in so nothing reads the clock during render. */
   generatedAt: number;
+  /** Which printer this sheet is laid out for. */
+  paper?: PaperSize;
 }) {
   const isPooled = (bill.family?.memberCount || 1) > 1;
   const school = bill.schoolSettings;
+  // `data-paper` is how ReceiptPageSize finds the sheet to measure.
+  const paperClass = [
+    styles.paper,
+    isRoll(paper) ? styles.roll : "",
+    paper === "58mm" ? styles.roll58 : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const lines: { label: string; value: number; sign?: "minus"; variant?: string }[] = [
     {
@@ -30,7 +46,7 @@ export default function ReceiptSheet({
   ];
 
   return (
-    <article className={styles.paper}>
+    <article className={paperClass} data-paper={paper}>
       <header className={styles.header}>
         <div className={styles.schoolInfo}>
           {school.logoUrl && (

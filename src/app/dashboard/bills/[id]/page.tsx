@@ -7,12 +7,18 @@ import styles from './receipt.module.css';
 import Button from '@/components/ui/Button';
 import LinkButton from '@/components/ui/LinkButton';
 import ReceiptSheet from '@/components/receipt/ReceiptSheet';
+import PaperSizePicker from '@/components/receipt/PaperSizePicker';
+import ReceiptPageSize from '@/components/receipt/ReceiptPageSize';
 import { useReceiptActions } from '@/hooks/useReceiptActions';
+import { usePaperSize } from '@/hooks/usePaperSize';
 import type { BillDetails } from '@/lib/bill';
 
 export default function ReceiptPage() {
   const { id } = useParams<{ id: string }>();
   const { downloadReceipt, printReceipt } = useReceiptActions();
+  // The sheet below is laid out for whatever is selected here, so what is on
+  // screen is what comes out of the printer.
+  const [paper, setPaper] = usePaperSize();
 
   const [bill, setBill] = useState<BillDetails | null>(null);
   const [loading, setLoading] = useState(true);
@@ -65,6 +71,9 @@ export default function ReceiptPage() {
 
   return (
     <div className={styles.pageContainer}>
+      {/* Ctrl+P straight from this page gets the same page box as the button. */}
+      <ReceiptPageSize paper={paper} />
+
       <div className={styles.actionsBar}>
         <LinkButton
           href="/dashboard/bills"
@@ -76,6 +85,7 @@ export default function ReceiptPage() {
         </LinkButton>
 
         <div className={styles.actionsGroup}>
+          <PaperSizePicker value={paper} onChange={setPaper} compact />
           <Button
             size="sm"
             icon={<Download size={15} />}
@@ -88,7 +98,7 @@ export default function ReceiptPage() {
             variant="primary"
             size="sm"
             icon={<Printer size={15} />}
-            onClick={() => printReceipt(id)}
+            onClick={() => printReceipt(id, paper)}
             loadingText="Opening…"
           >
             Print
@@ -96,7 +106,7 @@ export default function ReceiptPage() {
         </div>
       </div>
 
-      <ReceiptSheet bill={bill} generatedAt={bill.generatedAt} />
+      <ReceiptSheet bill={bill} generatedAt={bill.generatedAt} paper={paper} />
 
       <div className={styles.bottomActions}>
         <LinkButton href="/dashboard/bills" variant="secondary" icon={<ArrowLeft size={16} />} block>
@@ -113,7 +123,7 @@ export default function ReceiptPage() {
         <Button
           variant="primary"
           icon={<Printer size={16} />}
-          onClick={() => printReceipt(id)}
+          onClick={() => printReceipt(id, paper)}
           loadingText="Opening…"
           block
         >

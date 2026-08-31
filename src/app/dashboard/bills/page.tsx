@@ -11,8 +11,10 @@ import DataTable from '@/components/ui/DataTable';
 import Pagination from '@/components/ui/Pagination';
 import Button from '@/components/ui/Button';
 import ReceiptActions from '@/components/receipt/ReceiptActions';
+import PaperSizePicker from '@/components/receipt/PaperSizePicker';
 import EmptyState from '@/components/ui/EmptyState';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { usePaperSize } from '@/hooks/usePaperSize';
 import { useToast } from '@/components/Toast';
 
 interface Bill {
@@ -52,6 +54,8 @@ const PAGE_SIZE_OPTIONS = [10, 25, 50];
 
 export default function BillsPage() {
   const toast = useToast();
+  // Every Print button on this list prints to whatever is chosen here.
+  const [paper, setPaper] = usePaperSize();
 
   const [search, setSearchValue] = useState('');
   const [debouncedSearch, searchSettling] = useDebouncedValue(search, 300);
@@ -196,17 +200,20 @@ export default function BillsPage() {
         title="Bills & Payments"
         subtitle={data ? `${data.total} ${data.total === 1 ? 'payment' : 'payments'}` : 'Loading…'}
         actions={
-          <Button
-            variant="secondary"
-            icon={<Download size={16} />}
-            onClick={handleExport}
-            loadingText="Preparing…"
-            disabled={!data || data.total === 0}
-            title="Download the filtered payments as CSV"
-          >
-            <span className={styles.exportFull}>Export CSV</span>
-            <span className={styles.exportShort}>CSV</span>
-          </Button>
+          <div className={styles.headerActions}>
+            <PaperSizePicker value={paper} onChange={setPaper} compact />
+            <Button
+              variant="secondary"
+              icon={<Download size={16} />}
+              onClick={handleExport}
+              loadingText="Preparing…"
+              disabled={!data || data.total === 0}
+              title="Download the filtered payments as CSV"
+            >
+              <span className={styles.exportFull}>Export CSV</span>
+              <span className={styles.exportShort}>CSV</span>
+            </Button>
+          </div>
         }
       />
 

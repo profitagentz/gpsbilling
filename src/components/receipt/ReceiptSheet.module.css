@@ -1,39 +1,110 @@
-/* The sheet is always a white A4 page, whatever the app's theme is doing
-   around it. Every colour here is literal rather than a token, so the same
-   markup renders identically on screen, in the print document and in print. */
+/* The sheet is always a white page, whatever the app's theme is doing around
+   it. Every colour here is literal rather than a token, so the same markup
+   renders identically on screen, in the print document and in print.
+
+   Everything that changes between an A4 sheet and a thermal roll — type sizes,
+   padding, whether a block stacks, whether a panel has a fill — is a custom
+   property declared here and re-declared in three places further down: the
+   phone breakpoint, the `.roll` classes, and the narrow-paper print fallback.
+   The rules in between are written once and never care which paper they are
+   on. */
 .paper {
+  /* ── Layout ── */
+  --pad: 40px 44px;
+  --radius: 8px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --header-dir: row;
+  --header-align: flex-start;
+  --header-gap: 24px;
+  --school-dir: row;
+  --school-align: flex-start;
+  --school-text-align: left;
+  --title-align: right;
+  --meta-justify: flex-end;
+  --details-cols: 1fr 1fr;
+  --details-gap: 12px 24px;
+  --details-pad: 18px;
+  --details-radius: 8px;
+  --detail-dir: row;
+  --detail-gap: 8px;
+  --detail-label-min: 108px;
+  --detail-justify: flex-start;
+  --detail-value-align: left;
+  --cell-pad: 11px 14px;
+  --footer-dir: row;
+  --footer-align: flex-end;
+  --footer-gap: 24px;
+  --sig-width: 190px;
+  --sig-height: 34px;
+
+  /* ── Rhythm ── */
+  --mb-header: 24px;
+  --pb-header: 20px;
+  --mb-details: 20px;
+  --mb-table: 26px;
+  --mb-info: 34px;
+
+  /* ── Type ── */
+  --fs-school: 22px;
+  --fs-line: 12.5px;
+  --fs-title: 19px;
+  --title-spacing: 2px;
+  --fs-meta: 12.5px;
+  --fs-detail: 13.5px;
+  --fs-note: 12px;
+  --fs-table: 13.5px;
+  --fs-thead: 12.5px;
+  --fs-emph: 14.5px;
+  --fs-info: 13px;
+  --fs-stamp: 11px;
+  --logo-size: 60px;
+
+  /* ── Ink ── */
+  --ink: #111827;
+  --muted: #4b5563;
+  --faint: #9ca3af;
+  --rule: #e5e7eb;
+  --rule-strong: #d1d5db;
+  --panel: #f9fafb;
+  --head: #f3f4f6;
+  --paid-bg: #ecfdf5;
+  --paid-ink: #065f46;
+
   display: block;
   width: 100%;
   max-width: 800px;
   background: #ffffff;
-  color: #111827;
-  border-radius: 8px;
-  padding: 40px 44px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  box-shadow: var(--shadow);
 }
 
 /* ── Header ────────────────────────────────────────────────────── */
 .header {
   display: flex;
+  flex-direction: var(--header-dir);
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  border-bottom: 2px solid #e5e7eb;
-  padding-bottom: 20px;
-  margin-bottom: 24px;
+  align-items: var(--header-align);
+  gap: var(--header-gap);
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: var(--pb-header);
+  margin-bottom: var(--mb-header);
 }
 
 .schoolInfo {
   display: flex;
-  align-items: flex-start;
+  flex-direction: var(--school-dir);
+  align-items: var(--school-align);
+  text-align: var(--school-text-align);
   gap: 14px;
   min-width: 0;
   flex: 1 1 auto;
 }
 
 .logo {
-  width: 60px;
-  height: 60px;
+  width: var(--logo-size);
+  height: var(--logo-size);
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -43,32 +114,32 @@
 }
 
 .schoolName {
-  font-size: 22px;
+  font-size: var(--fs-school);
   font-weight: 700;
   line-height: 1.25;
-  color: #111827;
+  color: var(--ink);
   margin: 0 0 4px;
   overflow-wrap: anywhere;
 }
 
 .schoolLine {
-  font-size: 12.5px;
+  font-size: var(--fs-line);
   line-height: 1.5;
-  color: #4b5563;
+  color: var(--muted);
   margin: 0;
   overflow-wrap: anywhere;
 }
 
 .title {
-  text-align: right;
+  text-align: var(--title-align);
   flex-shrink: 0;
 }
 
 .title h2 {
-  font-size: 19px;
+  font-size: var(--fs-title);
   font-weight: 700;
-  letter-spacing: 2px;
-  color: #111827;
+  letter-spacing: var(--title-spacing);
+  color: var(--ink);
   margin: 0 0 10px;
 }
 
@@ -81,52 +152,55 @@
 
 .titleMeta > div {
   display: flex;
-  justify-content: flex-end;
+  justify-content: var(--meta-justify);
   gap: 8px;
-  font-size: 12.5px;
+  font-size: var(--fs-meta);
 }
 
 .titleMeta dt {
-  color: #4b5563;
+  color: var(--muted);
 }
 
 .titleMeta dd {
   margin: 0;
   font-weight: 600;
-  color: #111827;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
 /* ── Student block ─────────────────────────────────────────────── */
 .studentDetails {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 24px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  padding: 18px;
-  margin-bottom: 20px;
+  grid-template-columns: var(--details-cols);
+  gap: var(--details-gap);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--details-radius);
+  padding: var(--details-pad);
+  margin-bottom: var(--mb-details);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
 .detailRow {
   display: flex;
-  gap: 8px;
-  font-size: 13.5px;
+  flex-direction: var(--detail-dir);
+  justify-content: var(--detail-justify);
+  gap: var(--detail-gap);
+  font-size: var(--fs-detail);
   min-width: 0;
 }
 
 .detailRow > span {
-  color: #4b5563;
+  color: var(--muted);
   flex-shrink: 0;
-  min-width: 108px;
+  min-width: var(--detail-label-min);
 }
 
 .detailRow > strong {
-  color: #111827;
+  color: var(--ink);
   font-weight: 600;
+  text-align: var(--detail-value-align);
   overflow-wrap: anywhere;
   min-width: 0;
 }
@@ -136,41 +210,41 @@
 }
 
 .poolNote {
-  font-size: 12px;
+  font-size: var(--fs-note);
   line-height: 1.55;
-  color: #4b5563;
+  color: var(--muted);
   font-style: italic;
-  margin: 0 0 20px;
+  margin: 0 0 var(--mb-details);
 }
 
 /* ── Amounts ───────────────────────────────────────────────────── */
 .amounts {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 26px;
-  font-size: 13.5px;
+  margin-bottom: var(--mb-table);
+  font-size: var(--fs-table);
 }
 
 .amounts th {
-  background: #f3f4f6;
-  padding: 11px 14px;
+  background: var(--head);
+  padding: var(--cell-pad);
   text-align: left;
   /* The app's global table styles small-cap every th; the receipt sets its own
      so the printed sheet and the PDF read the same. */
   text-transform: none;
   letter-spacing: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-thead);
   font-weight: 600;
-  color: #374151;
-  border-bottom: 2px solid #e5e7eb;
+  color: var(--ink);
+  border-bottom: 2px solid var(--rule);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
 .amounts td {
-  padding: 11px 14px;
-  border-bottom: 1px solid #e5e7eb;
-  color: #111827;
+  padding: var(--cell-pad);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
 }
 
 /* Beats `.amounts th`, which is also one class plus an element. */
@@ -181,28 +255,28 @@
 }
 
 .subtotal td {
-  background: #f9fafb;
+  background: var(--panel);
   font-weight: 600;
-  border-top: 2px solid #e5e7eb;
+  border-top: 2px solid var(--rule);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
 .payment td {
-  background: #ecfdf5;
-  color: #065f46;
+  background: var(--paid-bg);
+  color: var(--paid-ink);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: var(--fs-emph);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
 .final td {
-  background: #f3f4f6;
+  background: var(--head);
   font-weight: 700;
-  font-size: 14.5px;
-  border-top: 2px solid #d1d5db;
-  border-bottom: 2px solid #d1d5db;
+  font-size: var(--fs-emph);
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 2px solid var(--rule-strong);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
@@ -210,18 +284,18 @@
 /* ── Payment info + footer ─────────────────────────────────────── */
 .paymentInfo {
   padding: 14px 16px;
-  background: #f9fafb;
-  border: 1px dashed #d1d5db;
-  border-radius: 8px;
-  margin-bottom: 34px;
+  background: var(--panel);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--details-radius);
+  margin-bottom: var(--mb-info);
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 
 .paymentInfo p {
   margin: 0 0 6px;
-  font-size: 13px;
-  color: #374151;
+  font-size: var(--fs-info);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 
@@ -231,31 +305,32 @@
 
 .footer {
   display: flex;
+  flex-direction: var(--footer-dir);
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
+  align-items: var(--footer-align);
+  gap: var(--footer-gap);
 }
 
 .timestamp {
-  font-size: 11px;
-  color: #9ca3af;
+  font-size: var(--fs-stamp);
+  color: var(--faint);
 }
 
 .signature {
   text-align: center;
-  width: 190px;
+  width: var(--sig-width);
   flex-shrink: 0;
 }
 
 .signatureLine {
-  border-bottom: 1px solid #111827;
-  height: 34px;
+  border-bottom: 1px solid var(--ink);
+  height: var(--sig-height);
   margin-bottom: 6px;
 }
 
 .signature p {
-  font-size: 12.5px;
-  color: #4b5563;
+  font-size: var(--fs-meta);
+  color: var(--muted);
   font-weight: 500;
   margin: 0;
 }
@@ -263,75 +338,182 @@
 /* ── Small screens ─────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .paper {
-    padding: 20px;
-    border-radius: 0;
-  }
-
-  .header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .schoolInfo {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .title {
-    text-align: center;
-  }
-
-  .titleMeta > div {
-    justify-content: center;
-  }
-
-  .studentDetails {
-    grid-template-columns: 1fr;
-  }
-
-  .detailRow {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .detailRow > span {
-    min-width: 0;
-    font-size: 11.5px;
-  }
-
-  .amounts th,
-  .amounts td {
-    padding: 10px 8px;
-    font-size: 12.5px;
-  }
-
-  .footer {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 26px;
-  }
-
-  .signature {
-    width: 100%;
+    --pad: 20px;
+    --radius: 0;
+    --header-dir: column;
+    --header-align: stretch;
+    --header-gap: 16px;
+    --school-dir: column;
+    --school-align: center;
+    --school-text-align: center;
+    --title-align: center;
+    --meta-justify: center;
+    --details-cols: 1fr;
+    --detail-dir: column;
+    --detail-gap: 2px;
+    --detail-label-min: 0;
+    --fs-line: 11.5px;
+    --fs-table: 12.5px;
+    --cell-pad: 10px 8px;
+    --footer-dir: column;
+    --footer-align: stretch;
+    --footer-gap: 26px;
+    --sig-width: 100%;
   }
 }
 
+/* ── Thermal roll ──────────────────────────────────────────────────
+   The bill printers used in shops here are 58mm and 80mm continuous-roll
+   machines: one narrow column, no colour at all, and a print head around
+   203dpi that turns grey text and pale panel fills into mush. So the roll
+   layout stacks everything, drops every fill, and prints in solid black.
+
+   These are compound selectors on purpose — they have to outrank the plain
+   `.paper` overrides in the print block below. */
+.paper.roll {
+  --pad: 3mm;
+  --radius: 0;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  --header-dir: column;
+  --header-align: stretch;
+  --header-gap: 6px;
+  --school-dir: column;
+  --school-align: center;
+  --school-text-align: center;
+  --title-align: center;
+  --meta-justify: space-between;
+  --details-cols: 1fr;
+  --details-gap: 4px;
+  --details-pad: 6px 0;
+  --details-radius: 0;
+  --detail-dir: row;
+  --detail-gap: 6px;
+  --detail-label-min: 0;
+  --detail-justify: space-between;
+  --detail-value-align: right;
+  --cell-pad: 4px 0;
+  --footer-dir: column;
+  --footer-align: stretch;
+  --footer-gap: 10px;
+  --sig-width: 100%;
+  --sig-height: 26px;
+
+  --mb-header: 8px;
+  --pb-header: 6px;
+  --mb-details: 8px;
+  --mb-table: 10px;
+  --mb-info: 12px;
+
+  --fs-school: 15px;
+  --fs-line: 10px;
+  --fs-title: 12px;
+  --title-spacing: 1px;
+  --fs-meta: 10px;
+  --fs-detail: 10.5px;
+  --fs-note: 9.5px;
+  --fs-table: 10.5px;
+  --fs-thead: 10px;
+  --fs-emph: 12px;
+  --fs-info: 10px;
+  --fs-stamp: 9px;
+  --logo-size: 40px;
+
+  /* Monochrome: a thermal head can only burn dots, so anything that was
+     carrying meaning through a fill has to carry it through weight or a rule. */
+  --ink: #000000;
+  --muted: #000000;
+  --faint: #000000;
+  --rule: #000000;
+  --rule-strong: #000000;
+  --panel: transparent;
+  --head: transparent;
+  --paid-bg: transparent;
+  --paid-ink: #000000;
+
+  max-width: 80mm;
+  line-height: 1.35;
+}
+
+.paper.roll58 {
+  --pad: 2mm;
+  --fs-school: 13px;
+  --fs-line: 9px;
+  --fs-title: 11px;
+  --fs-meta: 9px;
+  --fs-detail: 9.5px;
+  --fs-note: 8.5px;
+  --fs-table: 9.5px;
+  --fs-thead: 9px;
+  --fs-emph: 11px;
+  --fs-info: 9px;
+  --fs-stamp: 8px;
+  --logo-size: 30px;
+
+  max-width: 58mm;
+}
+
+/* Hairline rules read better than the 2px ones an A4 sheet uses, and the
+   panels become plain rules instead of boxes. */
+.paper.roll .header {
+  border-bottom: 1px dashed var(--rule);
+}
+
+/* The header already draws a rule above this block; a second one right under
+   it just reads as a printing fault. */
+.paper.roll .studentDetails {
+  border-width: 0 0 1px;
+  border-style: dashed;
+}
+
+.paper.roll .paymentInfo {
+  padding: 6px 0;
+  border-width: 1px 0;
+  border-radius: 0;
+}
+
+.paper.roll .amounts th {
+  border-bottom-width: 1px;
+}
+
+.paper.roll .subtotal td,
+.paper.roll .final td {
+  border-top-width: 1px;
+}
+
+.paper.roll .final td {
+  border-bottom-width: 1px;
+}
+
+/* A roll has no notion of a second sheet, and the title is what tells the
+   parent which shop the slip came from. */
+.paper.roll .title h2 {
+  margin-bottom: 5px;
+}
+
+.paper.roll .footer {
+  text-align: center;
+}
+
+.paper.roll .signatureLine {
+  margin-left: auto;
+  margin-right: auto;
+  width: 60%;
+}
+
 /* ── Print ─────────────────────────────────────────────────────────
-   The page margin comes from @page, so the sheet itself carries almost
-   no padding — that is what used to push the header off the top of the
-   first page. Nothing here may set a height or an overflow. */
+   The page margin comes from @page, so an A4 sheet carries no padding of its
+   own — that is what used to push the header off the top of the first page. A
+   roll keeps its padding, because its @page margin is zero. Nothing here may
+   set a height or an overflow. */
 @media print {
   .paper {
+    --pad: 0;
+    --radius: 0;
+    --shadow: none;
     max-width: none;
     width: 100%;
     margin: 0;
-    padding: 0;
-    border-radius: 0;
-    box-shadow: none;
     background: #ffffff;
-    color: #000000;
     /* A receipt must never be split across two sheets. */
     page-break-inside: avoid;
     break-inside: avoid;
@@ -346,6 +528,15 @@
   .amounts {
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+
+  /* A roll is one continuous page cut to this receipt, so there is no second
+     sheet to keep it off. Left as `avoid`, a receipt that overran its measured
+     length by a millimetre would move to a second slip and leave the first
+     one blank. */
+  .paper.roll {
+    page-break-inside: auto;
+    break-inside: auto;
   }
 
   .paper,

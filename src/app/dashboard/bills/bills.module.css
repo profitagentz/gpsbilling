@@ -218,3 +218,19 @@
     display: inline;
   }
 }
+
+/* Printer choice sits beside the export button: the Print button on every row
+   below prints to whatever is selected there. */
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .headerActions {
+    gap: 8px;
+  }
+}

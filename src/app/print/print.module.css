@@ -7,13 +7,6 @@
   align-items: flex-start;
 }
 
-/* The page box owns the margins so the sheet never has to reserve them and
-   can never push its own header past the top of the paper. */
-@page {
-  size: A4;
-  margin: 14mm;
-}
-
 @media print {
   .document {
     display: block;
